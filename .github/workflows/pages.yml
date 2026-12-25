@@ -1,0 +1,32 @@
+name: Deploy APK to Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK from public release
+        run: |
+          mkdir -p site
+          curl -fL -o site/Engly.apk https://github.com/karim0mohamed/engly/releases/download/v1.6.28/Engly.apk
+          printf '<!doctype html><title>Engly</title><a href="Engly.apk" download>Download Engly.apk</a>' > site/index.html
+          ls -lh site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
