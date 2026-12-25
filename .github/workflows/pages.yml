@@ -21,8 +21,8 @@ jobs:
       - name: Download APK from public release
         run: |
           mkdir -p site
-          curl -fL -o site/Engly.apk https://github.com/karim0mohamed/engly/releases/download/v1.6.28/Engly.apk
-          printf '<!doctype html><title>Engly</title><a href="Engly.apk" download>Download Engly.apk</a>' > site/index.html
+          curl -fL -o site/Engly.apk https://github.com/karim0mohamed/engly/releases/download/v1.6.29/Engly.apk
+          printf '<!doctype html><title>Engly 1.6.29</title><h1>Engly 1.6.29</h1><a href="Engly.apk" download>Download Engly.apk</a>' > site/index.html
           ls -lh site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
